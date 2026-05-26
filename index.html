@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ChatBot Soporte - Demo</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="app">
+
+<!-- LOGIN -->
+<div id="page-login" class="page active">
+  <div style="min-height:100vh;background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;padding:16px">
+    <div style="width:100%;max-width:380px">
+      <div style="background:#fff;border-radius:16px;padding:32px;box-shadow:0 25px 50px rgba(0,0,0,0.2)">
+        <div style="text-align:center;margin-bottom:24px">
+          <div style="width:48px;height:48px;background:#4361ee;border-radius:12px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center">
+            <span style="color:#fff;font-size:20px;font-weight:700">CS</span>
+          </div>
+          <h1 style="font-size:22px;font-weight:700;color:#1a1a2e">ChatBot Support</h1>
+          <p style="font-size:13px;color:#6b7280;margin-top:4px">Sistema empresarial integrado</p>
+        </div>
+        <form id="login-form">
+          <div style="margin-bottom:16px">
+            <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">Correo</label>
+            <input id="login-email" type="email" placeholder="usuario@empresa.com" required/>
+          </div>
+          <div style="margin-bottom:20px">
+            <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">Contrasena</label>
+            <input id="login-password" type="password" placeholder="Ingresa tu contrasena" required/>
+          </div>
+          <button type="submit" id="login-btn" style="width:100%;background:#4361ee;color:#fff;font-weight:600;padding:11px 0;border:none;border-radius:8px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px">
+            <span id="login-btn-text">Ingresar</span>
+          </button>
+        </form>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid #e5e7eb;text-align:center">
+          <p style="font-size:11px;color:#9ca3af">Demo - cualquier correo y contrasena</p>
+          <p style="font-size:11px;color:#6b7280;margin-top:4px">ej: usuario@demo.com / 123456</p>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:16px;font-size:12px;color:rgba(255,255,255,0.4)">&copy; 2026 ChatBot Support Hub</p>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-layout" class="hidden">
+  <button class="sidebar-toggle" onclick="toggleSidebar()">
+    <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;background:#4361ee;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">CS</div>
+        <div><h2>ChatBot Support</h2><p>v1.0</p></div>
+      </div>
+    </div>
+    <nav id="sidebar-nav"></nav>
+    <div class="logout-wrap">
+      <button class="logout-btn" onclick="logout()">
+        <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Cerrar Sesion
+      </button>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col spacer-64">
+    <header class="header">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 id="header-title">Dashboard</h1>
+          <p id="header-subtitle">Resumen general del sistema</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div style="display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px solid #e5e7eb">
+            <div style="text-align:right">
+              <p id="user-name" style="font-weight:600;color:#1a1a2e;font-size:13px">Usuario</p>
+              <p id="user-role" style="font-size:11px;color:#6b7280">Usuario</p>
+            </div>
+            <div id="user-avatar" style="width:36px;height:36px;background:#4361ee;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1 overflow-auto p-4" style="background:#f0f2f5"></main>
+  </div>
+</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
